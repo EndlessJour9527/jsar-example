@@ -32,14 +32,14 @@
     "scenePath": "/jsarcase/three-cubemap-mipmap.html"
   },
   {
-    "id": "3d-image",
-    "title": "环境贴图场景 - prod ",
+    "id": "simple",
+    "title": "simple",
     "description": "一个基础的ThreeJS XR场景，包含简单的几何体和光照效果",
     "tags": [
       "3D-Image"
     ],
     "thumbnailUrl": null,
-    "scenePath": "https://rokid-xr.oss-cn-hangzhou.aliyuncs.com/dev/jsar/spatial_photo/spatial-photo.html"
+    "scenePath": "/jsarcase/simple.html"
   },
   {
     "id": "按钮事件",
@@ -70,7 +70,8 @@
     ],
     "thumbnailUrl": null,
     "scenePath": "http://10.91.1.207:4174/prod/RokidTerminalMuseum/dist/"
-  },{
+  },
+  {
     "id": "test-webgl-viewer",
     "title": "webgl-render-to-texture",
     "description": "webgl",
@@ -79,5 +80,45 @@
     ],
     "thumbnailUrl": null,
     "scenePath": "jsarcase/webgl/webgl-render-to-texture.html"
+  },
+  {
+    "id": "音乐播放器",
+    "title": "音乐播放器",
+    "description": "音乐播放器",
+    "tags": [
+      "音乐"
+    ],
+    "thumbnailUrl": null,
+    "scenePath": "http://10.91.1.207:5500/spatial-audio/index.html"
+  },
+  {
+    "id": "音乐播放器 pord",
+    "title": "音乐播放器pord",
+    "description": "音乐播放器",
+    "tags": [
+      "音乐"
+    ],
+    "thumbnailUrl": null,
+    "scenePath": "https://rokid-xr.oss-cn-hangzhou.aliyuncs.com/dev/jsar/spatial-audio/index.html"
+  },
+  {
+    "id": "3d-gs",
+    "title": "3d-gs",
+    "description": "3d-gs",
+    "tags": [
+      "3D-GS"
+    ],
+    "thumbnailUrl": null,
+    "scenePath": "/jsarcase/htmlmodelelement-test.html"
+  },
+   {
+    "id": "3d-gs-butterfly",
+    "title": "3d-gs-butterfly",
+    "description": "3d-gs",
+    "tags": [
+      "3D-GS"
+    ],
+    "thumbnailUrl": null,
+    "scenePath": "http://10.91.1.207:5566/jsarcase/3DGS/preview.html?model=woobles.spz"
   }
 ]

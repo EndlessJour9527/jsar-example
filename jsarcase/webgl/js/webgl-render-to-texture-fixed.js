@@ -38,7 +38,7 @@ function createProgramFromSources(gl, shaderSources) {
 
 // 内联的矩阵运算函数，避免m4模块依赖
 const m4 = {
-  perspective: function(fieldOfViewInRadians, aspect, near, far) {
+  perspective: function (fieldOfViewInRadians, aspect, near, far) {
     const f = Math.tan(Math.PI * 0.5 - 0.5 * fieldOfViewInRadians);
     const rangeInv = 1.0 / (near - far);
     return [
@@ -48,8 +48,8 @@ const m4 = {
       0, 0, near * far * rangeInv * 2, 0
     ];
   },
-  
-  lookAt: function(cameraPosition, target, up) {
+
+  lookAt: function (cameraPosition, target, up) {
     const zAxis = normalize(subtractVectors(cameraPosition, target));
     const xAxis = normalize(cross(up, zAxis));
     const yAxis = normalize(cross(zAxis, xAxis));
@@ -60,16 +60,16 @@ const m4 = {
       cameraPosition[0], cameraPosition[1], cameraPosition[2], 1
     ];
   },
-  
-  inverse: function(m) {
+
+  inverse: function (m) {
     const m00 = m[0 * 4 + 0]; const m01 = m[0 * 4 + 1]; const m02 = m[0 * 4 + 2]; const m03 = m[0 * 4 + 3];
     const m10 = m[1 * 4 + 0]; const m11 = m[1 * 4 + 1]; const m12 = m[1 * 4 + 2]; const m13 = m[1 * 4 + 3];
     const m20 = m[2 * 4 + 0]; const m21 = m[2 * 4 + 1]; const m22 = m[2 * 4 + 2]; const m23 = m[2 * 4 + 3];
     const m30 = m[3 * 4 + 0]; const m31 = m[3 * 4 + 1]; const m32 = m[3 * 4 + 2]; const m33 = m[3 * 4 + 3];
-    const tmp_0  = m22 * m33; const tmp_1  = m32 * m23; const tmp_2  = m12 * m33;
-    const tmp_3  = m32 * m13; const tmp_4  = m12 * m23; const tmp_5  = m22 * m13;
-    const tmp_6  = m02 * m33; const tmp_7  = m32 * m03; const tmp_8  = m02 * m23;
-    const tmp_9  = m22 * m03; const tmp_10 = m02 * m13; const tmp_11 = m12 * m03;
+    const tmp_0 = m22 * m33; const tmp_1 = m32 * m23; const tmp_2 = m12 * m33;
+    const tmp_3 = m32 * m13; const tmp_4 = m12 * m23; const tmp_5 = m22 * m13;
+    const tmp_6 = m02 * m33; const tmp_7 = m32 * m03; const tmp_8 = m02 * m23;
+    const tmp_9 = m22 * m03; const tmp_10 = m02 * m13; const tmp_11 = m12 * m03;
     const tmp_12 = m20 * m31; const tmp_13 = m30 * m21; const tmp_14 = m10 * m31;
     const tmp_15 = m30 * m11; const tmp_16 = m10 * m21; const tmp_17 = m20 * m11;
     const tmp_18 = m00 * m31; const tmp_19 = m30 * m01; const tmp_20 = m00 * m21;
@@ -95,8 +95,8 @@ const m4 = {
       d * ((tmp_22 * m22 + tmp_16 * m02 + tmp_21 * m12) - (tmp_20 * m12 + tmp_23 * m22 + tmp_17 * m02))
     ];
   },
-  
-  multiply: function(a, b) {
+
+  multiply: function (a, b) {
     const a00 = a[0 * 4 + 0]; const a01 = a[0 * 4 + 1]; const a02 = a[0 * 4 + 2]; const a03 = a[0 * 4 + 3];
     const a10 = a[1 * 4 + 0]; const a11 = a[1 * 4 + 1]; const a12 = a[1 * 4 + 2]; const a13 = a[1 * 4 + 3];
     const a20 = a[2 * 4 + 0]; const a21 = a[2 * 4 + 1]; const a22 = a[2 * 4 + 2]; const a23 = a[2 * 4 + 3];
@@ -124,8 +124,8 @@ const m4 = {
       b30 * a03 + b31 * a13 + b32 * a23 + b33 * a33
     ];
   },
-  
-  xRotate: function(m, angleInRadians) {
+
+  xRotate: function (m, angleInRadians) {
     const c = Math.cos(angleInRadians);
     const s = Math.sin(angleInRadians);
     const m10 = m[4]; const m11 = m[5]; const m12 = m[6]; const m13 = m[7];
@@ -137,8 +137,8 @@ const m4 = {
       m[12], m[13], m[14], m[15]
     ];
   },
-  
-  yRotate: function(m, angleInRadians) {
+
+  yRotate: function (m, angleInRadians) {
     const c = Math.cos(angleInRadians);
     const s = Math.sin(angleInRadians);
     const m00 = m[0]; const m01 = m[1]; const m02 = m[2]; const m03 = m[3];
@@ -257,26 +257,26 @@ function main() {
   if (!gl) {
     return;
   }
-  
+
   // 确保canvas有正确的尺寸
   var canvasWidth = canvas.width || 500;
   var canvasHeight = canvas.height || 500;
   var clientWidth = canvas.clientWidth || 500;
   var clientHeight = canvas.clientHeight || 500;
-  
+
   console.log("canvas", canvas, "dimensions:", canvasWidth, canvasHeight, clientWidth, clientHeight);
   // setup GLSL program
 
   var { vs, fs } = getShaderSoutce(isWebGL2, vs1, vsgles3, fs1, fsgles3);
   var program = createProgramFromSources(gl, [vs, fs]);
   console.log("program", program);
-  
+
   // JSAR FIX: 检查程序是否创建成功
   if (!program) {
     console.error('Failed to create shader program');
     return;
   }
-  
+
   // look up where the vertex data needs to go.
   var positionLocation = gl.getAttribLocation(program, "a_position");
   var texcoordLocation = gl.getAttribLocation(program, "a_texcoord");
@@ -284,11 +284,11 @@ function main() {
   // lookup uniforms
   var matrixLocation = gl.getUniformLocation(program, "u_matrix");
   var textureLocation = gl.getUniformLocation(program, "u_texture");
-  
+
   // JSAR FIX: 检查attribute和uniform位置是否有效
   console.log('Attribute locations:', { positionLocation, texcoordLocation });
   console.log('Uniform locations:', { matrixLocation, textureLocation });
-  
+
   if (positionLocation === -1) {
     console.error('Failed to get a_position attribute location');
     return;

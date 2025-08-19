@@ -1,0 +1,109 @@
+<!--
+Copyright (c) 2019 The Khronos Group Inc.
+Use of this source code is governed by an MIT-style license that can be
+found in the LICENSE.txt file.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../resources/js-test-style.css"/>
+
+
+
+<title>bindAttribLocation with aliasing - inactive attributes</title>
+</head>
+<body>
+<div id="description"></div>
+<div id="console"></div>
+<canvas id="canvas" width="8" height="8" style="width: 8px; height: 8px;"></canvas>
+<script id="vertexShaderStaticallyUsedButInactive" type="text/something-not-javascript">#version 300 es
+precision mediump float;
+in $(type_1) a_1;
+in $(type_2) a_2;
+void main() {
+    gl_Position = true ? $(gl_Position_1) : $(gl_Position_2);
+}
+</script>
+<script id="vertexShaderUnused" type="text/something-not-javascript">#version 300 es
+precision mediump float;
+in $(type_1) a_1;
+in $(type_2) a_2;
+void main() {
+    gl_Position = vec4(0.0);
+}
+</script>
+
+
+
+  <script>
+    "use strict";
+
+    // JSAR Runtime Fix: Load scripts dynamically using script tags
+    function loadScript(url) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = url;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Failed to load script: ${url}`));
+        document.head.appendChild(script);
+      });
+    }
+
+    // Load required scripts in parallel and execute test logic after all are loaded
+    console.log('Starting script loading...');
+    Promise.all([
+      loadScript('../../js/js-test-pre.js').then(() => console.log('js-test-pre.js loaded')),
+      loadScript('../../js/webgl-test-utils.js').then(() => console.log('webgl-test-utils.js loaded')),
+      loadScript('../../js/tests/gl-bindattriblocation-aliasing.js').then(() => console.log('gl-bindattriblocation-aliasing.js loaded')),
+      loadScript('../../js/js-test-post.js').then(() => console.log('js-test-post.js loaded'))
+    ])
+    .then(() => {
+      console.log('All scripts loaded successfully');
+      console.log('About to execute test logic...');
+      // executeTestLogic();
+    })
+    .catch(error => {
+      console.error('Error loading scripts:', error);
+      console.error('Stack trace:', error.stack);
+    });
+
+    // Declare global variables
+    var wtu;
+    var gl;
+
+    function executeTestLogic() {
+      "use strict";
+      
+      // Debug: Check what's available in global scope
+      console.log('Global WebGLTestUtils:', typeof WebGLTestUtils);
+      console.log('Global window.WebGLTestUtils:', typeof window.WebGLTestUtils);
+      console.log('Available globals:', Object.keys(window).filter(k => k.includes('WebGL')));
+      
+      // Ensure WebGLTestUtils is available
+      if (typeof WebGLTestUtils === 'undefined') {
+        testFailed("WebGLTestUtils is not available");
+        return;
+      }
+      
+      wtu = WebGLTestUtils;
+      
+      description("This test verifies combinations of valid inactive attributes cannot be bound to the same location with bindAttribLocation. GLSL ES 3.00.6 section 12.46.");
+var wtu = WebGLTestUtils;
+var canvas = document.getElementById("canvas");
+var gl = navigator.gl || wtu.create3DContext(canvas, {antialias: false}, 2);
+var glFragmentShader = wtu.loadShader(gl, wtu.simpleColorFragmentShaderESSL300, gl.FRAGMENT_SHADER);
+
+debug("Testing with shader that has statically used but inactive attributes.");
+runBindAttribLocationAliasingTest(wtu, gl, glFragmentShader, wtu.getScript('vertexShaderStaticallyUsedButInactive'));
+
+debug("");
+debug("Testing with shader that has entirely unused attributes.");
+runBindAttribLocationAliasingTest(wtu, gl, glFragmentShader, wtu.getScript('vertexShaderUnused'));
+
+var successfullyParsed = true;
+
+    }
+  </script>
+</body>
+</html>

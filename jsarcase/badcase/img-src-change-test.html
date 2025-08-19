@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片src修改测试 - JSAR Runtime刷新检测</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f0f0f0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .test-section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 2px solid #4ecdc4;
+      border-radius: 5px;
+    }
+
+    .test-section h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .image-container {
+      width: 300px;
+      height: 200px;
+      border: 2px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto;
+      background-color: #f9f9f9;
+    }
+
+    .test-image {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 5px;
+    }
+
+    .status {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 10px 0;
+      border-left: 4px solid #4ecdc4;
+    }
+
+    .counter {
+      font-weight: bold;
+      color: #007bff;
+      font-size: 18px;
+    }
+
+    .refresh-indicator {
+      color: #dc3545;
+      font-weight: bold;
+    }
+
+    .log-display {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 10px;
+      background-color: #f9f9f9;
+      font-family: monospace;
+      font-size: 12px;
+      margin: 15px 0;
+    }
+
+    .log-entry {
+      margin: 2px 0;
+      padding: 3px 8px;
+      background-color: #e6f7f7;
+      border-left: 3px solid #4ecdc4;
+    }
+
+    .log-entry.warning {
+      background-color: #fff3cd;
+      border-left-color: #ffc107;
+    }
+
+    .log-entry.error {
+      background-color: #f8d7da;
+      border-left-color: #dc3545;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>图片src修改测试</h1>
+
+    <div class="status">
+      <h3>测试说明</h3>
+      <p><strong>测试目的：</strong>验证修改 <code>img.src</code> 属性是否会在JSAR Runtime中触发页面刷新</p>
+      <p><strong>预期行为：</strong>在浏览器和JSAR Runtime中都应该正常切换图片，不会刷新页面</p>
+      <p><strong>实际观察：</strong>如果页面刷新，计数器会重置，日志会清空</p>
+    </div>
+
+    <div class="test-section">
+      <h3>图片src修改测试</h3>
+
+      <div class="image-container">
+        <img id="testImage" class="test-image"
+          src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzQyODVmNCIvPjx0ZXh0IHg9IjEwMCIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkltYWdlIDEgKOWbvueJhzEpPC90ZXh0Pjwvc3ZnPg=="
+          alt="测试图片">
+      </div>
+
+      <div class="status">
+        <p>图片切换次数: <span class="counter" id="srcChangeCount">0</span></p>
+        <p>当前图片索引: <span class="counter" id="currentImageIndex">0</span></p>
+        <p>页面刷新检测: <span class="refresh-indicator" id="refreshStatus">正常运行</span></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // 全局变量
+    let srcChangeCounter = 0;
+    let currentImageIndex = 0;
+    let pageLoadTime = new Date();
+    let logCounter = 0;
+
+    // DOM元素
+    const testImage = document.getElementById('testImage');
+    const srcChangeCountSpan = document.getElementById('srcChangeCount');
+    const currentImageIndexSpan = document.getElementById('currentImageIndex');
+    const refreshStatusSpan = document.getElementById('refreshStatus');
+    const logDisplay = document.getElementById('logDisplay');
+    const loadTimeSpan = document.getElementById('loadTime');
+    const currentTimeSpan = document.getElementById('currentTime');
+    const runningTimeSpan = document.getElementById('runningTime');
+
+    // 测试图片数据（base64编码的SVG）
+    const testImages = [
+      'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzQyODVmNCIvPjx0ZXh0IHg9IjEwMCIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkltYWdlIDEgKOWbvueJhzEpPC90ZXh0Pjwvc3ZnPg==',
+      'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzM0YTg1MyIvPjx0ZXh0IHg9IjEwMCIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkltYWdlIDIgKOWbvueJhzIpPC90ZXh0Pjwvc3ZnPg==',
+      'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2ZmNjUwMCIvPjx0ZXh0IHg9IjEwMCIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkltYWdlIDMgKOWbvueJhzMpPC90ZXh0Pjwvc3ZnPg==',
+      'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzk2NTJmZiIvPjx0ZXh0IHg9IjEwMCIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkltYWdlIDQgKOWbvueJhzQpPC90ZXh0Pjwvc3ZnPg==',
+      'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2ZmMTc0NCIvPjx0ZXh0IHg9IjEwMCIgeT0iODAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkltYWdlIDUgKOWbvueJhzUpPC90ZXh0Pjwvc3ZnPg=='
+    ];
+
+    // 修改src测试函数
+    function testSrcChange() {
+      currentImageIndex = srcChangeCounter % testImages.length;
+
+      // 这是要测试的核心操作：修改img.src属性
+      testImage.src = testImages[currentImageIndex];
+
+      srcChangeCounter++;
+      srcChangeCountSpan.textContent = srcChangeCounter;
+      currentImageIndexSpan.textContent = currentImageIndex + 1;
+
+
+      console.log(`图片切换测试 #${srcChangeCounter}, 图片索引: ${currentImageIndex}`);
+    }
+
+    // 更新时间显示
+    function updateTimeDisplay() {
+      const currentTime = new Date();
+      currentTimeSpan.textContent = currentTime.toLocaleTimeString();
+
+      const runningSeconds = Math.floor((currentTime - pageLoadTime) / 1000);
+      runningTimeSpan.textContent = runningSeconds;
+    }
+
+    // 检测页面刷新
+    function detectPageRefresh() {
+      const currentTime = new Date();
+      const timeDiff = currentTime - pageLoadTime;
+
+      // 如果计数器重置了，说明页面可能刷新了
+      if (srcChangeCounter === 0 && timeDiff > 10000) {
+        refreshStatusSpan.textContent = '检测到可能的页面刷新！';
+        refreshStatusSpan.style.color = '#dc3545';
+        addLogEntry('警告: 检测到页面可能已刷新（计数器重置）', 'error');
+      } else if (srcChangeCounter > 0) {
+        refreshStatusSpan.textContent = '正常运行';
+        refreshStatusSpan.style.color = '#28a745';
+      }
+
+      // 检查日志是否被清空
+      if (logCounter > 5 && logDisplay.children.length < 3) {
+        addLogEntry('警告: 日志区域被意外清空', 'warning');
+      }
+    }
+
+    // 页面加载时的初始化
+    document.addEventListener('DOMContentLoaded', function () {
+      console.log('img.src修改测试页面加载完成');
+      console.log('开始自动测试...');
+
+      // 每3秒执行一次src修改测试
+      setInterval(testSrcChange, 1000);
+
+    });
+  </script>
+</body>
+
+</html>

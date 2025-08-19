@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Script Loading Comparison Test</title>
+  <style>
+    body {
+      margin: 20px;
+      font-family: Arial, sans-serif;
+    }
+    .log {
+      background: #f0f0f0;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    .success {
+      background: #d4edda;
+      color: #155724;
+    }
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .test-section {
+      border: 1px solid #ddd;
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Script Loading Comparison Test</h1>
+  <p>This test compares different script loading methods in JSAR Runtime vs Browser.</p>
+  
+  <div class="test-section">
+    <h2>Test 1: Original loadScript method (problematic)</h2>
+    <div id="test1-logs"></div>
+    <button onclick="runTest1()">Run Test 1</button>
+  </div>
+  
+  <div class="test-section">
+    <h2>Test 2: Absolute URL method</h2>
+    <div id="test2-logs"></div>
+    <button onclick="runTest2()">Run Test 2</button>
+  </div>
+  
+  <div class="test-section">
+    <h2>Test 3: Relative path method</h2>
+    <div id="test3-logs"></div>
+    <button onclick="runTest3()">Run Test 3</button>
+  </div>
+  
+  <script>
+    function log(message, testId, isError = false) {
+      console.log(`[${testId}] ${message}`);
+      const logDiv = document.getElementById(`${testId}-logs`);
+      const logEntry = document.createElement('div');
+      logEntry.className = isError ? 'log error' : 'log success';
+      logEntry.textContent = new Date().toISOString() + ': ' + message;
+      logDiv.appendChild(logEntry);
+    }
+    
+    // 原始的有问题的loadScript方法
+    async function loadScriptOriginal(url, testId) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        const href = document.location.href;
+        log('Original href: ' + href, testId);
+        
+        // 移除最后一个 /
+        const origin = href.substring(0, href.lastIndexOf('/'));
+        log('Calculated origin: ' + origin, testId);
+        
+        script.src = origin + url;
+        log('Final script.src: ' + script.src, testId);
+        
+        script.onload = () => {
+          log('Script loaded successfully: ' + url, testId);
+          resolve();
+        };
+        
+        script.onerror = (error) => {
+          log('Failed to load script: ' + url, testId, true);
+          reject(new Error(`Failed to load script: ${url}`));
+        };
+        
+        document.head.appendChild(script);
+      });
+    }
+    
+    // 使用绝对URL的方法
+    async function loadScriptAbsolute(url, testId) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        
+        // 构建绝对URL
+        const baseUrl = window.location.protocol + '//' + window.location.host;
+        const currentPath = window.location.pathname;
+        const basePath = currentPath.substring(0, currentPath.lastIndexOf('/'));
+        
+        script.src = baseUrl + basePath + url;
+        log('Absolute script.src: ' + script.src, testId);
+        
+        script.onload = () => {
+          log('Script loaded successfully: ' + url, testId);
+          resolve();
+        };
+        
+        script.onerror = (error) => {
+          log('Failed to load script: ' + url, testId, true);
+          reject(new Error(`Failed to load script: ${url}`));
+        };
+        
+        document.head.appendChild(script);
+      });
+    }
+    
+    // 使用相对路径的方法
+    async function loadScriptRelative(url, testId) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        
+        // 直接使用相对路径
+        script.src = '.' + url;
+        log('Relative script.src: ' + script.src, testId);
+        
+        script.onload = () => {
+          log('Script loaded successfully: ' + url, testId);
+          resolve();
+        };
+        
+        script.onerror = (error) => {
+          log('Failed to load script: ' + url, testId, true);
+          reject(new Error(`Failed to load script: ${url}`));
+        };
+        
+        document.head.appendChild(script);
+      });
+    }
+    
+    // 测试函数
+    async function runTest1() {
+      const testId = 'test1';
+      document.getElementById(`${testId}-logs`).innerHTML = '';
+      log('Starting Test 1: Original loadScript method', testId);
+      
+      try {
+        await loadScriptOriginal('/resources/webgl-utils.js', testId);
+        log('Test 1 completed successfully', testId);
+      } catch (error) {
+        log('Test 1 failed: ' + error.message, testId, true);
+      }
+    }
+    
+    async function runTest2() {
+      const testId = 'test2';
+      document.getElementById(`${testId}-logs`).innerHTML = '';
+      log('Starting Test 2: Absolute URL method', testId);
+      
+      try {
+        await loadScriptAbsolute('/resources/webgl-utils.js', testId);
+        log('Test 2 completed successfully', testId);
+      } catch (error) {
+        log('Test 2 failed: ' + error.message, testId, true);
+      }
+    }
+    
+    async function runTest3() {
+      const testId = 'test3';
+      document.getElementById(`${testId}-logs`).innerHTML = '';
+      log('Starting Test 3: Relative path method', testId);
+      
+      try {
+        await loadScriptRelative('/resources/webgl-utils.js', testId);
+        log('Test 3 completed successfully', testId);
+      } catch (error) {
+        log('Test 3 failed: ' + error.message, testId, true);
+      }
+    }
+    
+    // 环境信息
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Environment Info:');
+      console.log('- User Agent:', navigator.userAgent);
+      console.log('- Location:', window.location.toString());
+      console.log('- Protocol:', window.location.protocol);
+      console.log('- Host:', window.location.host);
+      console.log('- Pathname:', window.location.pathname);
+      console.log('- Document location href:', document.location.href);
+    });
+  </script>
+</body>
+</html>

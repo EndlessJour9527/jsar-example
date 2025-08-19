@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>setInterval Auto Switch Bug in JSAR Runtime</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .log-display {
+            width: 600px;
+            height: 400px;
+            background: #222;
+            margin: 20px auto;
+            border: 2px solid #555;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+        
+        .log-entry.error {
+            border-left-color: #f44336;
+            background: rgba(244, 67, 54, 0.1);
+        }
+        
+        .log-entry.warning {
+            border-left-color: #ff9800;
+            background: rgba(255, 152, 0, 0.1);
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        .status {
+            margin: 20px 0;
+            padding: 10px;
+            background: #333;
+            border-radius: 4px;
+        }
+        
+        .bug-description {
+            background: #ff4444;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>setInterval Auto Switch Bug Test</h1>
+        
+        <div class="bug-description">
+            <h3>🐛 Bug Description:</h3>
+            <p><strong>Issue:</strong> setInterval() function does not work properly in JSAR Runtime for auto-switching images</p>
+            <p><strong>Expected:</strong> 应该每3秒自动添加一条日志记录</p>
+            <p><strong>Actual:</strong> 在JSAR Runtime中自动日志不工作（在浏览器中正常）</p>
+            <p><strong>Source:</strong> spatial-photo.html line 162-172 startAutoPlay() function</p>
+        </div>
+        
+        <div class="log-display" id="logDisplay">
+            <div class="log-entry">页面加载完成 - 等待开始测试...</div>
+        </div>
+        
+        <!-- 按钮已移除，页面加载时自动开始测试 -->
+        
+        <div class="status">
+            <p>日志条数: <span id="logCount">1</span></p>
+            <p>自动日志状态: <span id="autoStatus">已停止</span></p>
+            <p>定时器ID: <span id="timerId">无</span></p>
+            <p>自动日志次数: <span id="autoLogCount">0</span></p>
+        </div>
+        
+        <div class="status">
+            <h3>测试说明:</h3>
+            <ol style="text-align: left;">
+                <li>点击"开始自动日志"按钮</li>
+                <li>观察是否每3秒自动添加一条日志</li>
+                <li>在浏览器中: 应该正常工作</li>
+                <li>在JSAR Runtime中: 可能不工作（这就是bug）</li>
+                <li>日志区域会显示每次setInterval回调的执行情况</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        let autoTimer = null;
+        let logCount = 1;
+        let autoLogCount = 0;
+        
+        // DOM 元素
+        const logDisplay = document.getElementById('logDisplay');
+        const logCountSpan = document.getElementById('logCount');
+        const autoStatusSpan = document.getElementById('autoStatus');
+        const timerIdSpan = document.getElementById('timerId');
+        const autoLogCountSpan = document.getElementById('autoLogCount');
+        
+        // 添加日志条目
+        function addLogEntry(message, type = 'info') {
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            
+            logDisplay.appendChild(logEntry);
+            logDisplay.scrollTop = logDisplay.scrollHeight;
+            
+            logCount++;
+            logCountSpan.textContent = logCount;
+            
+            console.log(`[${timestamp}] ${message}`);
+        }
+        
+        // 移除了手动控制函数，页面加载时自动开始测试
+        
+        // 开始自动日志 - 这是有问题的函数
+        function startAutoLog() {
+            addLogEntry('开始启动自动日志功能...', 'info');
+            
+            // 清除现有定时器
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                addLogEntry('清除了现有的定时器', 'warning');
+            }
+            
+            // 设置新的定时器 - 这里在JSAR Runtime中可能有问题
+            try {
+                autoTimer = setInterval(() => {
+                    autoLogCount++;
+                    addLogEntry(`setInterval回调第${autoLogCount}次执行 - 定时器正常工作！`, 'info');
+                    autoLogCountSpan.textContent = autoLogCount;
+                }, 3000); // 3秒间隔
+                
+                // 更新状态显示
+                autoStatusSpan.textContent = '运行中';
+                timerIdSpan.textContent = autoTimer || '创建失败';
+                
+                addLogEntry(`定时器创建成功，ID: ${autoTimer}`, 'info');
+                addLogEntry('如果此后没有新的自动日志，说明setInterval在JSAR Runtime中有问题', 'warning');
+            } catch (error) {
+                addLogEntry(`创建定时器时发生错误: ${error.message}`, 'error');
+            }
+        }
+        
+        // 停止自动日志
+        function stopAutoLog() {
+            addLogEntry('停止自动日志功能...', 'info');
+            
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+                addLogEntry('定时器已清除', 'info');
+            } else {
+                addLogEntry('没有运行中的定时器', 'warning');
+            }
+            
+            autoStatusSpan.textContent = '已停止';
+            timerIdSpan.textContent = '无';
+        }
+        
+        // 页面加载时的初始化
+         document.addEventListener('DOMContentLoaded', function() {
+             addLogEntry('页面DOM加载完成', 'info');
+             addLogEntry(`setInterval函数可用性: ${typeof setInterval}`, 'info');
+             addLogEntry(`clearInterval函数可用性: ${typeof clearInterval}`, 'info');
+             addLogEntry('测试环境初始化完成', 'info');
+             
+             // 自动开始测试
+             setTimeout(() => {
+                 addLogEntry('自动开始setInterval测试...', 'info');
+                 startAutoLog();
+             }, 1000); // 延迟1秒开始，确保页面完全加载
+         });
+    </script>
+</body>
+</html>

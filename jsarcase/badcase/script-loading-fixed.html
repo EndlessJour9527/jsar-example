@@ -1,0 +1,217 @@
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Script Loading - Fixed Version</title>
+  <style>
+    body {
+      margin: 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    .log {
+      background: #f0f0f0;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .success {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    canvas {
+      border: 1px solid #ccc;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Script Loading - Fixed Version</h1>
+  <p>This demonstrates the recommended way to load scripts in JSAR Runtime.</p>
+
+  <div id="logs"></div>
+  <canvas id="glcanvas" width="400" height="300"></canvas>
+
+  <script>
+    function log(message, isError = false) {
+      console.log(message);
+      const logDiv = document.getElementById('logs');
+      const logEntry = document.createElement('div');
+      logEntry.className = isError ? 'log error' : 'log success';
+      logEntry.textContent = new Date().toISOString() + ': ' + message;
+      logDiv.appendChild(logEntry);
+    }
+
+    // 推荐的脚本加载方式 - 使用标准URL API
+    async function loadScriptFixed(url) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+
+        try {
+          // 对于相对路径，直接使用
+          if (url.startsWith('./') || url.startsWith('../') || !url.includes('://')) {
+            script.src = url;
+            log('Using relative path: ' + script.src);
+          } else {
+            // 方法1: 使用URL构造函数（推荐）
+            const baseUrl = new URL(document.location.href);
+            const scriptUrl = new URL(url, baseUrl);
+            script.src = scriptUrl.href;
+            log('Loading script with URL API: ' + script.src);
+          }
+        } catch (error) {
+          // 方法2: 回退到简单相对路径
+          script.src = url.startsWith('/') ? '.' + url : url;
+          log('Fallback to relative path: ' + script.src);
+        }
+
+        script.onload = () => {
+          log('Script loaded successfully: ' + url);
+          resolve();
+        };
+
+        script.onerror = (error) => {
+          log('Failed to load script: ' + url, true);
+          reject(new Error(`Failed to load script: ${url}`));
+        };
+
+        document.head.appendChild(script);
+      });
+    }
+
+    // 环境检测和适配
+    function detectEnvironment() {
+      const isJSAR = typeof navigator !== 'undefined' &&
+        (navigator.userAgent.includes('JSAR') ||
+          typeof navigator.gl !== 'undefined');
+
+      const isBrowser = typeof window !== 'undefined' &&
+        typeof document !== 'undefined' &&
+        !isJSAR;
+
+      log(`Environment detected - JSAR: ${isJSAR}, Browser: ${isBrowser}`);
+      return { isJSAR, isBrowser };
+    }
+
+    // 主要的初始化函数
+    async function init() {
+      log('Starting initialization...');
+
+      const env = detectEnvironment();
+      log('Current location: ' + window.location.toString());
+
+      try {
+        // 加载webgl-utils脚本
+        await loadScriptFixed('./resources/webgl-utils.js');
+
+        // 检查是否成功加载
+        if (typeof webglUtils !== 'undefined') {
+          log('webglUtils loaded successfully: ' + typeof webglUtils);
+
+          // 初始化WebGL
+          initWebGL();
+        } else {
+          log('ERROR: webglUtils is not available after loading', true);
+        }
+
+      } catch (error) {
+        log('ERROR: ' + error.message, true);
+
+        // // 尝试备用加载方式
+        // log('Trying alternative loading method...');
+        // try {
+        //   await loadScriptAlternative();
+        // } catch (altError) {
+        //   log('Alternative loading also failed: ' + altError.message, true);
+        // }
+      }
+    }
+
+    // 备用加载方式
+    async function loadScriptAlternative() {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+
+        // 尝试不同的路径格式
+        const alternatives = [
+          './resources/webgl-utils.js',
+          'resources/webgl-utils.js',
+          '../badcase/resources/webgl-utils.js'
+        ];
+
+        let currentIndex = 0;
+
+        function tryNext() {
+          if (currentIndex >= alternatives.length) {
+            reject(new Error('All alternative paths failed'));
+            return;
+          }
+
+          const url = alternatives[currentIndex++];
+          script.src = url;
+          log('Trying alternative path: ' + script.src);
+
+          script.onload = () => {
+            log('Alternative path succeeded: ' + url);
+            resolve();
+          };
+
+          script.onerror = () => {
+            log('Alternative path failed: ' + url);
+            tryNext();
+          };
+        }
+
+        tryNext();
+        document.head.appendChild(script);
+      });
+    }
+
+    // 简单的WebGL初始化
+    function initWebGL() {
+      log('Initializing WebGL...');
+
+      const canvas = document.getElementById('glcanvas');
+      const gl = navigator.gl || canvas.getContext('webgl2') || canvas.getContext('webgl');
+
+      if (!gl) {
+        log('WebGL not supported', true);
+        return;
+      }
+
+      log('WebGL context created successfully');
+
+      // 简单的渲染测试
+      requestAnimationFrame(() => {
+        gl.clearColor(0.2, 0.4, 0.8, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+      });
+
+      // 测试webglUtils功能
+      if (typeof webglUtils !== 'undefined' && webglUtils.resizeCanvasToDisplaySize) {
+        webglUtils.resizeCanvasToDisplaySize(canvas);
+        log('webglUtils.resizeCanvasToDisplaySize() called successfully');
+      }
+
+      log('WebGL initialization completed');
+    }
+
+    // 页面加载完成后开始初始化
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+
+</html>

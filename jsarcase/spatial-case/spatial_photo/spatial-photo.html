@@ -99,6 +99,30 @@
     .prev-button img {
       transform: rotate(180deg);
     }
+
+    .log-display {
+      /* position: absolute; */
+      /* top: 20px; */
+      left: 20px;
+      width: 600px;
+      height: 400px;
+      background: #222;
+      margin: 20px auto;
+      border: 2px solid #555;
+      border-radius: 8px;
+      padding: 15px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .log-entry {
+      margin: 5px 0;
+      padding: 5px;
+      border-left: 3px solid #4CAF50;
+      background: rgba(76, 175, 80, 0.1);
+    }
   </style>
 </head>
 
@@ -114,7 +138,9 @@
   <div class="photo-container">
     <img id="stereo-image" src="./assets/DSCF0157.jpg" spatial="stereo" />
   </div>
-
+  <div class="log-display" id="logDisplay">
+    <div class="log-entry" id="log-entry">页面加载完成 - 等待开始测试...</div>
+  </div>
   <script>
     const images = [
       // './assets/sbs-example1.jpg',
@@ -130,11 +156,17 @@
     ];
 
     let currentIndex = 0;
-    const imageElement = document.getElementById('stereo-image');
+    let imageElement = document.getElementById('stereo-image');
+    window.imageElement = imageElement; // 保持全局引用
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
 
-    // 切换图片函数
+    // 定时翻页相关变量
+    let autoPlayTimer = null;
+    const autoPlayInterval = 3000; // 3秒自动翻页
+    let isAutoPlaying = true;
+
+    // 切换图片函数 - 修改为创建新元素测试JSAR Runtime刷新问题
     function switchImage(newIndex) {
       currentIndex = newIndex;
       imageElement.src = images[currentIndex];
@@ -154,33 +186,131 @@
       switchImage(newIndex);
     }
 
+    // 开始自动播放
+    function startAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+      }
+      autoPlayTimer = setInterval(() => {
+        if (isAutoPlaying) {
+          nextImage();
+        }
+      }, autoPlayInterval);
+    }
+
+    // 停止自动播放
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    // 重置自动播放（用户交互后重新开始计时）
+    function resetAutoPlay() {
+      if (isAutoPlaying) {
+        stopAutoPlay();
+        startAutoPlay();
+      }
+    }
+
     // 按钮点击事件（只有在按钮存在时才添加）
     if (prevBtn) {
-      prevBtn.onmousedown = prevImage;
+      prevBtn.onmousedown = function () {
+        prevImage();
+        resetAutoPlay();
+      };
     }
     if (nextBtn) {
-      nextBtn.onmousedown = nextImage;
+      nextBtn.onmousedown = function () {
+        nextImage();
+        resetAutoPlay();
+      };
     }
 
-    // 点击事件，根据位置切换图片
-    imageElement.onmousedown = function (e) {
-      console.log('mousedown');
-      const rect = imageElement.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const imageWidth = rect.width;
+    // 鼠标悬停时暂停自动播放
+    imageElement.addEventListener('mouseenter', function () {
+      isAutoPlaying = false;
+    });
 
-      if (x < imageWidth / 2) {
-        // 点击左半部分，切换到上一张图片
-        prevImage();
-      } else {
-        // 点击右半部分，切换到下一张图片
-        nextImage();
-      }
-    };
-
-    // 鼠标离开图片时隐藏指示器
+    // 鼠标离开时恢复自动播放
     imageElement.addEventListener('mouseleave', function () {
-      cursorIndicator.style.display = 'none';
+      isAutoPlaying = true;
+      resetAutoPlay();
+    });
+
+    // 启动自动播放
+    startAutoPlay();
+
+    // 点击事件，根据位置切换图片
+    // imageElement.onmousedown = function (e) {
+    //   console.log('mousedown');
+    //   const rect = imageElement.getBoundingClientRect();
+    //   const x = e.clientX - rect.left;
+    //   const imageWidth = rect.width;
+
+    //   if (x < imageWidth / 2) {
+    //     // 点击左半部分，切换到上一张图片
+    //     prevImage();
+    //   } else {
+    //     // 点击右半部分，切换到下一张图片
+    //     nextImage();
+    //   }
+    // };
+
+    let logCount = 1;
+    let autoTimer = null;
+    let autoLogCount = 0;
+    const logDisplay = document.getElementById('logDisplay');
+    const logentry = document.getElementById('log-entry');
+    // 添加日志条目
+    function addLogEntry(message, type = 'info') {
+      const logEntry = document.createElement('div');
+      logEntry.className = `log-entry ${type}`;
+      const timestamp = new Date().toLocaleTimeString();
+      // logEntry.innerHTML = `[${timestamp}] ${message}`;
+
+      // logDisplay.appendChild(logEntry);
+      // logDisplay.scrollTop = logDisplay.scrollHeight;
+
+      logentry.textContent = `[${timestamp}] ${message}`;
+      logCount++;
+
+      console.log(`[${timestamp}] ${message}`);
+    }
+    // 开始自动日志 - 这是有问题的函数
+    function startAutoLog() {
+      addLogEntry('开始启动自动日志功能...', 'info');
+
+      // 清除现有定时器
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        addLogEntry('清除了现有的定时器', 'warning');
+      }
+
+      // 设置新的定时器 - 这里在JSAR Runtime中可能有问题
+      try {
+        autoTimer = setInterval(() => {
+          autoLogCount++;
+          addLogEntry(`setInterval回调第${autoLogCount}次执行 - 定时器正常工作！`, 'info');
+          // autoLogCountSpan.textContent = autoLogCount;
+        }, autoPlayInterval); // 3秒间隔
+
+        // 更新状态显示
+        // autoStatusSpan.textContent = '运行中';
+        // timerIdSpan.textContent = autoTimer || '创建失败';
+
+        addLogEntry(`定时器创建成功，ID: ${autoTimer}`, 'info');
+        addLogEntry('如果此后没有新的自动日志，说明setInterval在JSAR Runtime中有问题', 'warning');
+      } catch (error) {
+        addLogEntry(`创建定时器时发生错误: ${error.message}`, 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      addLogEntry('页面加载完成，开始自动日志测试...', 'info');
+      startAutoLog();
+      startAutoPlay();
     });
   </script>
 </body>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM操作页面刷新Bug测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .appendChild-test {
+            border-color: #ff6b6b;
+        }
+        
+        .src-change-test {
+            border-color: #4ecdc4;
+        }
+        
+        .log-display {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: #f9f9f9;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        
+        .log-entry {
+            margin: 2px 0;
+            padding: 2px 5px;
+        }
+        
+        .log-entry.appendChild {
+            background-color: #ffe6e6;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .log-entry.srcChange {
+            background-color: #e6f7f7;
+            border-left: 3px solid #4ecdc4;
+        }
+        
+        .image-container {
+            width: 200px;
+            height: 150px;
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        
+        .test-image {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        
+        .status {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .refresh-indicator {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DOM操作页面刷新Bug测试</h1>
+        
+        <div class="status">
+            <h3>测试说明</h3>
+            <p><strong>问题描述：</strong>在JSAR Runtime中，某些DOM操作会触发页面刷新，而另一些不会。</p>
+            <p><strong>测试对比：</strong></p>
+            <ul>
+                <li><span style="color: #ff6b6b;">appendChild操作</span> - 可能触发页面刷新</li>
+                <li><span style="color: #4ecdc4;">修改img.src属性</span> - 不会触发页面刷新</li>
+            </ul>
+            <p><strong>观察指标：</strong>如果页面刷新，计数器会重置，日志会清空</p>
+        </div>
+        
+        <div class="test-section appendChild-test">
+            <h3>测试1: appendChild操作 (可能触发刷新)</h3>
+            <div class="log-display" id="appendChildLog"></div>
+            <div class="status">
+                appendChild次数: <span class="counter" id="appendChildCount">0</span>
+                <span class="refresh-indicator" id="appendChildRefresh"></span>
+            </div>
+        </div>
+        
+        <div class="test-section src-change-test">
+            <h3>测试2: 修改img.src (不会触发刷新)</h3>
+            <div class="image-container">
+                <img id="testImage" class="test-image" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzQyODVmNCIvPjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgMTwvdGV4dD48L3N2Zz4=" alt="测试图片">
+            </div>
+            <div class="status">
+                图片切换次数: <span class="counter" id="srcChangeCount">0</span>
+                <span class="refresh-indicator" id="srcChangeRefresh"></span>
+            </div>
+        </div>
+        
+        <div class="status">
+            <h3>全局状态监控</h3>
+            <p>页面加载时间: <span id="loadTime"></span></p>
+            <p>当前时间: <span id="currentTime"></span></p>
+            <p>页面刷新检测: <span class="refresh-indicator" id="refreshDetection">正常运行</span></p>
+        </div>
+    </div>
+    
+    <script>
+        // 全局变量
+        let appendChildCounter = 0;
+        let srcChangeCounter = 0;
+        let pageLoadTime = new Date();
+        
+        // DOM元素
+        const appendChildLog = document.getElementById('appendChildLog');
+        const appendChildCountSpan = document.getElementById('appendChildCount');
+        const appendChildRefreshSpan = document.getElementById('appendChildRefresh');
+        
+        const testImage = document.getElementById('testImage');
+        const srcChangeCountSpan = document.getElementById('srcChangeCount');
+        const srcChangeRefreshSpan = document.getElementById('srcChangeRefresh');
+        
+        const loadTimeSpan = document.getElementById('loadTime');
+        const currentTimeSpan = document.getElementById('currentTime');
+        const refreshDetectionSpan = document.getElementById('refreshDetection');
+        
+        // 图片数据（base64编码的SVG）
+        const testImages = [
+            'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzQyODVmNCIvPjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgMTwvdGV4dD48L3N2Zz4=',
+            'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzM0YTg1MyIvPjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgMjwvdGV4dD48L3N2Zz4=',
+            'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2ZmNjUwMCIvPjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgMzwvdGV4dD48L3N2Zz4='
+        ];
+        
+        // appendChild测试函数
+        function testAppendChild() {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry appendChild';
+            logEntry.innerHTML = `[${timestamp}] appendChild操作 #${appendChildCounter + 1}`;
+            
+            // 这是可能触发页面刷新的操作
+            appendChildLog.appendChild(logEntry);
+            appendChildLog.scrollTop = appendChildLog.scrollHeight;
+            
+            appendChildCounter++;
+            appendChildCountSpan.textContent = appendChildCounter;
+            
+            console.log(`appendChild测试 #${appendChildCounter}`);
+        }
+        
+        // 修改src测试函数
+        function testSrcChange() {
+            const imageIndex = srcChangeCounter % testImages.length;
+            
+            // 这是不会触发页面刷新的操作
+            testImage.src = testImages[imageIndex];
+            
+            srcChangeCounter++;
+            srcChangeCountSpan.textContent = srcChangeCounter;
+            
+            console.log(`图片切换测试 #${srcChangeCounter}, 图片索引: ${imageIndex}`);
+        }
+        
+        // 更新时间显示
+        function updateTimeDisplay() {
+            currentTimeSpan.textContent = new Date().toLocaleTimeString();
+        }
+        
+        // 检测页面刷新
+        function detectPageRefresh() {
+            const currentTime = new Date();
+            const timeDiff = currentTime - pageLoadTime;
+            
+            // 如果计数器重置了，说明页面可能刷新了
+            if (appendChildCounter === 0 && srcChangeCounter === 0 && timeDiff > 5000) {
+                refreshDetectionSpan.textContent = '检测到可能的页面刷新！';
+                refreshDetectionSpan.style.color = '#dc3545';
+            }
+            
+            // 检查appendChild是否导致刷新
+            if (appendChildCounter > 0 && appendChildLog.children.length === 0) {
+                appendChildRefreshSpan.textContent = ' - 检测到刷新！';
+            }
+        }
+        
+        // 页面加载时的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTimeSpan.textContent = pageLoadTime.toLocaleTimeString();
+            
+            console.log('DOM操作刷新测试页面加载完成');
+            console.log('开始自动测试...');
+            
+            // 每2秒执行appendChild测试
+            // setInterval(testAppendChild, 2000);
+            
+            // 每3秒执行src修改测试
+            setInterval(testSrcChange, 3000);
+            
+            // 每秒更新时间显示
+            // setInterval(updateTimeDisplay, 1000);
+            
+            // 每5秒检测页面刷新
+            // setInterval(detectPageRefresh, 5000);
+            
+            // 立即执行一次测试
+            // setTimeout(testAppendChild, 1000);
+            // setTimeout(testSrcChange, 1500);
+        });
+    </script>
+</body>
+</html>

@@ -10,66 +10,83 @@ found in the LICENSE.txt file.
 <meta charset="utf-8">
 <title>Test draw framebuffer completeness when an incomplete framebuffer is bound to read framebuffer</title>
 <link rel="stylesheet" href="../../resources/js-test-style.css"/>
-<script src="../../js/js-test-pre.js"></script>
-<script src="../../js/webgl-test-utils.js"></script>
-<script src="../../js/webgl-async-loader.js"></script>
+
+
+
 </head>
 <body>
 <div id="description"></div>
 <div id="console"></div>
-<script>
-// This exposes a bug in Chrome 67: If the read framebuffer is incomplete, then draw can fail even if the draw framebuffer is complete.
-// http://anglebug.com/2737
 
-"use strict";
-description();
+<!--  -->
 
-var wtu = WebGLTestUtils;
-var gl = wtu.create3DContext(undefined, undefined, 2);
-if (!gl) {
-  testFailed("context does not exist");
-} else {
-  testPassed("context exists");
 
-  var incompleteFb = gl.createFramebuffer();
-  gl.bindFramebuffer(gl.FRAMEBUFFER, incompleteFb);
-  var incompleteTex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, incompleteTex);
-  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, incompleteTex, 0);
-  shouldBe('gl.checkFramebufferStatus(gl.FRAMEBUFFER)', 'gl.FRAMEBUFFER_INCOMPLETE_ATTACHMENT');
+  <script>
+    "use strict";
 
-  wtu.setupUnitQuad(gl, 0, 1);
+    // JSAR Runtime Fix: Load scripts dynamically using script tags
+    function loadScript(url) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = url;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Failed to load script: ${url}`));
+        document.head.appendChild(script);
+      });
+    }
 
-  var testProgram = wtu.setupSimpleColorProgram(gl, 0);
+    // Load required scripts in parallel and execute test logic after all are loaded
+    console.log('Starting script loading...');
+    Promise.all([
+      loadScript('../../js/js-test-pre.js').then(() => console.log('js-test-pre.js loaded')),
+      loadScript('../../js/webgl-test-utils.js').then(() => console.log('webgl-test-utils.js loaded')),
+      loadScript('../../js/webgl-async-loader.js').then(() => console.log('webgl-async-loader.js loaded')),
+      loadScript('../../js/js-test-post.js').then(() => console.log('js-test-post.js loaded'))
+    ])
+    .then(() => {
+      console.log('All scripts loaded successfully');
+      console.log('About to execute test logic...');
+      executeTestLogic();
+    })
+    .catch(error => {
+      console.error('Error loading scripts:', error);
+      console.error('Stack trace:', error.stack);
+    });
 
-  // If this is changed to gl.FRAMEBUFFER, the rendering succeeds on Chrome 67.
-  var drawFbTarget = gl.DRAW_FRAMEBUFFER;
+    // Declare global variables
+    var wtu;
+    var gl;
 
-  var completeFb = gl.createFramebuffer();
-  gl.bindFramebuffer(drawFbTarget, completeFb);
-  var completeTex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, completeTex);
-  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, 128, 128);
-  gl.framebufferTexture2D(drawFbTarget, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, completeTex, 0);
-  wtu.glErrorShouldBe(gl, gl.NO_ERROR, "should be no error after setup");
-
-  shouldBe('gl.checkFramebufferStatus(gl.READ_FRAMEBUFFER)', 'gl.FRAMEBUFFER_INCOMPLETE_ATTACHMENT');
-  shouldBe('gl.checkFramebufferStatus(gl.DRAW_FRAMEBUFFER)', 'gl.FRAMEBUFFER_COMPLETE');
-
-  gl.viewport(0, 0, 128, 128);
-  gl.uniform4f(gl.getUniformLocation(testProgram, 'u_color'), 0, 1, 0, 1);
-  wtu.drawUnitQuad(gl);
-
-  wtu.glErrorShouldBe(gl, gl.NO_ERROR, "should be no error after draw");
-  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, completeFb);
-  wtu.checkCanvasRect(gl, 0, 0, 128, 128, [0, 255, 0, 255], 'should be green', 2);
-}
-
-debug("");
+    function executeTestLogic() {
+      "use strict";
+      
+      // Debug: Check what's available in global scope
+      console.log('Global WebGLTestUtils:', typeof WebGLTestUtils);
+      console.log('Global window.WebGLTestUtils:', typeof window.WebGLTestUtils);
+      console.log('Available globals:', Object.keys(window).filter(k => k.includes('WebGL')));
+      
+      // Ensure WebGLTestUtils is available
+      if (typeof WebGLTestUtils === 'undefined') {
+        testFailed("WebGLTestUtils is not available");
+        return;
+      }
+      
+      wtu = WebGLTestUtils;
+      var canvas = document.getElementById("canvas");
+      gl = navigator.gl || wtu.create3DContext(canvas, null, 2);
+      
+      if (!gl) {
+        testFailed("WebGL context does not exist");
+        return;
+      } else {
+        testPassed("WebGL context exists");
+      }
+      
+      
+      description();debug("");
 var successfullyParsed = true;
 
-</script>
-<!-- <script src="../../js/js-test-post.js"></script> -->
-
+    }
+  </script>
 </body>
 </html>

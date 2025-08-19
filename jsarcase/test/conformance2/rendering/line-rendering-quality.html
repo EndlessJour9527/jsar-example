@@ -10,19 +10,85 @@ found in the LICENSE.txt file.
 <title>Line rendering quality test</title>
 <meta charset="utf-8">
 <link rel="stylesheet" href="../../resources/js-test-style.css"/>
-<script src="../../js/js-test-pre.js"></script>
-<script src="../../js/webgl-test-utils.js"></script>
-<script src="../../js/webgl-async-loader.js"></script>
+
+
+
 </head>
 <body>
 <canvas id="testbed" width="256" height="256"></canvas>
 <canvas id="testbed2" width="256" height="256"></canvas>
 <div id="description"></div>
 <div id="console"></div>
-<script>
-var contextVersion = 2;
-</script>
-<script src="../../js/tests/line-rendering-quality.js"></script>
-<!-- <script src="../../js/js-test-post.js"></script> -->
+
+
+<!--  -->
+
+  <script>
+    "use strict";
+
+    // JSAR Runtime Fix: Load scripts dynamically using script tags
+    function loadScript(url) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = url;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Failed to load script: ${url}`));
+        document.head.appendChild(script);
+      });
+    }
+
+    // Load required scripts in parallel and execute test logic after all are loaded
+    console.log('Starting script loading...');
+    Promise.all([
+      loadScript('../../js/js-test-pre.js').then(() => console.log('js-test-pre.js loaded')),
+      loadScript('../../js/webgl-test-utils.js').then(() => console.log('webgl-test-utils.js loaded')),
+      loadScript('../../js/webgl-async-loader.js').then(() => console.log('webgl-async-loader.js loaded')),
+      loadScript('../../js/tests/line-rendering-quality.js').then(() => console.log('line-rendering-quality.js loaded')),
+      loadScript('../../js/js-test-post.js').then(() => console.log('js-test-post.js loaded'))
+    ])
+    .then(() => {
+      console.log('All scripts loaded successfully');
+      console.log('About to execute test logic...');
+      executeTestLogic();
+    })
+    .catch(error => {
+      console.error('Error loading scripts:', error);
+      console.error('Stack trace:', error.stack);
+    });
+
+    // Declare global variables
+    var wtu;
+    var gl;
+
+    function executeTestLogic() {
+      "use strict";
+      
+      // Debug: Check what's available in global scope
+      console.log('Global WebGLTestUtils:', typeof WebGLTestUtils);
+      console.log('Global window.WebGLTestUtils:', typeof window.WebGLTestUtils);
+      console.log('Available globals:', Object.keys(window).filter(k => k.includes('WebGL')));
+      
+      // Ensure WebGLTestUtils is available
+      if (typeof WebGLTestUtils === 'undefined') {
+        testFailed("WebGLTestUtils is not available");
+        return;
+      }
+      
+      wtu = WebGLTestUtils;
+      var canvas = document.getElementById("canvas");
+      gl = navigator.gl || wtu.create3DContext(canvas, null, 2);
+      
+      if (!gl) {
+        testFailed("WebGL context does not exist");
+        return;
+      } else {
+        testPassed("WebGL context exists");
+      }
+      
+      
+      var contextVersion = 2;
+
+    }
+  </script>
 </body>
 </html>
