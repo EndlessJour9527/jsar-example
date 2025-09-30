@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSAR Web3D 项目展示平台</title>
+    <link rel="stylesheet" href="./common/styles.css">
+</head>
+<body>
+    <header>
+        <h1>JSAR Web3D 项目展示平台</h1>
+        <div class="header-nav">
+            <a href="./example/index.html" class="nav-link">示例项目</a>
+            <a href="./test/index.html" class="nav-link">测试项目</a>
+            <a href="#" class="nav-link active">全部项目</a>
+        </div>
+    </header>
+    
+    <div id="filter-container">
+        <!-- 筛选器将通过JavaScript动态生成 -->
+    </div>
+    
+    <main class="card-container" id="card-container">
+        <!-- 卡片将通过JavaScript动态生成 -->
+    </main>
+
+    <footer>
+        <p>&copy; 2024 JSAR Web3D 项目展示平台 | 技术驱动创新</p>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
+
+<style>
+/* 头部导航样式 */
+.header-nav {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.nav-link {
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: #333;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(102, 126, 234, 0.8);
+    color: white;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .header-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>

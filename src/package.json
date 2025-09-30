@@ -1,0 +1,44 @@
+{
+  "name": "jsar-web3d-showcase",
+  "version": "1.0.0",
+  "description": "JSAR Web3D 项目展示平台 - 重构版本",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js build production",
+    "build:dev": "node build.js build development",
+    "dev": "node build.js dev 8080",
+    "start": "npm run dev",
+    "clean": "node build.js clean",
+    "preview": "node build.js dev 3000",
+    "deploy": "npm run build && echo '构建完成，可以部署 dist 目录'"
+  },
+  "keywords": [
+    "jsar",
+    "web3d",
+    "webgl",
+    "3d-graphics",
+    "showcase",
+    "examples"
+  ],
+  "author": "JSAR Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jsar-team/jsar-examples"
+  },
+  "bugs": {
+    "url": "https://github.com/jsar-team/jsar-examples/issues"
+  },
+  "homepage": "https://jsar-team.github.io/jsar-examples",
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

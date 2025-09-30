@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spark • Hello World</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    
+    canvas {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+    
+    #modelInfo {
+       position: absolute;
+       top: 10px;
+       left: 10px;
+       color: white;
+       background: rgba(0, 0, 0, 0.5);
+       padding: 10px;
+       border-radius: 5px;
+       font-size: 14px;
+     }
+     
+     #modelSelector {
+       position: absolute;
+       top: 20px;
+       right: 20px;
+       background: rgba(0, 0, 0, 0.8);
+       color: white;
+       border: 1px solid rgba(255, 255, 255, 0.3);
+       border-radius: 5px;
+       padding: 8px 12px;
+       font-size: 14px;
+       cursor: pointer;
+       z-index: 1000;
+       min-width: 200px;
+     }
+     
+     #modelSelector:focus {
+       outline: none;
+       border-color: rgba(255, 255, 255, 0.6);
+     }
+     
+     #modelSelector option {
+       background: rgba(0, 0, 0, 0.9);
+       color: white;
+       padding: 5px;
+     }
+       
+       #progressContainer {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 300px;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        z-index: 2000;
+        display: none;
+       }
+       
+       #progressBar {
+         width: 100%;
+         height: 20px;
+         background: rgba(255, 255, 255, 0.2);
+         border-radius: 10px;
+         overflow: hidden;
+         margin: 10px 0;
+       }
+       
+       #progressFill {
+         height: 100%;
+         background: linear-gradient(90deg, #4CAF50, #45a049);
+         width: 0%;
+         transition: width 0.3s ease;
+         border-radius: 10px;
+       }
+       
+       #progressText {
+         color: white;
+         font-size: 14px;
+         margin-bottom: 10px;
+       }
+       
+       #progressPercent {
+         color: white;
+         font-size: 12px;
+         margin-top: 5px;
+       }
+    
+    .model-info {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+    <!-- 模型选择器 -->
+    <select id="modelSelector">
+      <option value="">选择模型...</option>
+    </select>
+    
+    <!-- 进度条 -->
+    <div id="progressContainer">
+      <div id="progressText">Loading Model...</div>
+      <div id="progressBar">
+        <div id="progressFill"></div>
+      </div>
+      <div id="progressPercent">0%</div>
+    </div>
+    
+    <!-- 模型信息显示 -->
+    <div id="modelInfo">Loading...</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/three.module.js",
+        "@sparkjsdev/spark": "./js/spark.module.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+    import { SplatMesh, SplatLoader } from "@sparkjsdev/spark";
+    import { getAssetFileURL } from "./js/get-asset-url.js";
+
+    // 获取所有可用的模型列表
+    async function getModelList() {
+      try {
+        const response = await fetch("./assets.json");
+        const assetsInfo = await response.json();
+        // 只返回.spz文件（排除.png文件）
+        return Object.keys(assetsInfo).filter(key => key.endsWith('.spz')||key.endsWith('.ply'));
+      } catch (error) {
+        console.error("Failed to load model list:", error);
+        return [];
+      }
+    }
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // 模型管理
+    let modelList = [];
+    let currentModelIndex = 0;
+    let currentSplatMesh = null;
+    
+    // 初始化模型列表
+    modelList = await getModelList();
+    console.log('Available models:', modelList);
+    
+    // 填充模型选择器
+    const modelSelector = document.getElementById('modelSelector');
+    modelList.forEach((modelName, index) => {
+      const option = document.createElement('option');
+      option.value = index;
+      option.textContent = modelName.replace('.spz', '');
+      modelSelector.appendChild(option);
+    });
+    
+    // 加载模型函数
+    async function loadModel(modelName) {
+      try {
+        // 移除当前模型
+        if (currentSplatMesh) {
+          scene.remove(currentSplatMesh);
+          currentSplatMesh = null;
+        }
+        
+        // 显示进度条
+        const progressContainer = document.getElementById('progressContainer');
+        const progressText = document.getElementById('progressText');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        
+        progressContainer.style.display = 'block';
+        progressText.textContent = `Loading: ${modelName}`;
+        progressFill.style.width = '0%';
+        progressPercent.textContent = '0%';
+        
+        // 更新信息显示
+        document.getElementById('modelInfo').textContent = `Loading: ${modelName}`;
+        
+        // 加载新模型
+        const splatURL = await getAssetFileURL(modelName);
+        if (splatURL) {
+          // 使用SplatLoader直接加载，以获得onProgress回调支持
+          const loader = new SplatLoader();
+          
+          loader.load(
+            splatURL,
+            (packedSplats) => {
+              // 加载完成回调
+              currentSplatMesh = new SplatMesh({ packedSplats });
+              currentSplatMesh.quaternion.set(1, 0, 0, 0);
+              currentSplatMesh.position.set(0, -0.5, -5);
+              scene.add(currentSplatMesh);
+              
+              // 加载完成后隐藏进度条
+              progressContainer.style.display = 'none';
+              document.getElementById('modelInfo').textContent = 
+                `Model: ${modelName} (${currentModelIndex + 1}/${modelList.length})`;
+            },
+            (progressEvent) => {
+              // 进度回调
+              if (progressEvent.lengthComputable) {
+                const percentComplete = Math.round((progressEvent.loaded / progressEvent.total) * 100);
+                progressFill.style.width = percentComplete + '%';
+                progressPercent.textContent = percentComplete + '%';
+                document.getElementById('modelInfo').textContent = 
+                  `Loading: ${modelName} (${percentComplete}%)`;
+              } else {
+                const loadedMB = (progressEvent.loaded / (1024 * 1024)).toFixed(1);
+                progressText.textContent = `Loading: ${modelName} (${loadedMB}MB)`;
+                document.getElementById('modelInfo').textContent = 
+                  `Loading: ${modelName} (${loadedMB}MB)`;
+              }
+            },
+            (error) => {
+              // 错误回调
+              progressContainer.style.display = 'none';
+              console.error('Error loading model:', error);
+              document.getElementById('modelInfo').textContent = `Error: ${modelName}`;
+            }
+           );
+        } else {
+          // 加载失败时也要隐藏进度条
+          progressContainer.style.display = 'none';
+          document.getElementById('modelInfo').textContent = `Failed to load: ${modelName}`;
+        }
+      } catch (error) {
+        // 出错时也要隐藏进度条
+        document.getElementById('progressContainer').style.display = 'none';
+        console.error('Error loading model:', error);
+        document.getElementById('modelInfo').textContent = `Error: ${modelName}`;
+      }
+    }
+    
+    // 绑定模型选择器事件
+    modelSelector.addEventListener('change', (event) => {
+      const selectedIndex = parseInt(event.target.value);
+      if (!isNaN(selectedIndex) && selectedIndex >= 0 && selectedIndex < modelList.length) {
+        currentModelIndex = selectedIndex;
+        loadModel(modelList[currentModelIndex]);
+      }
+    });
+    
+    // 加载初始模型
+    if (modelList.length > 0) {
+      // 默认加载butterfly.spz，如果不存在则加载第一个
+      const defaultModel = 'butterfly.spz';
+      const defaultIndex = modelList.indexOf(defaultModel);
+      if (defaultIndex !== -1) {
+        currentModelIndex = defaultIndex;
+      }
+      // 更新选择器的选中状态
+      modelSelector.value = currentModelIndex;
+      loadModel(modelList[currentModelIndex]);
+    } else {
+      document.getElementById('modelInfo').textContent = 'No models available';
+    }
+
+    // 渲染循环
+    let lastTime;
+    renderer.setAnimationLoop(function animate(time) {
+      const deltaTime = time - (lastTime || time);
+      lastTime = time;
+      renderer.render(scene, camera);
+      
+      // 旋转当前模型
+      if (currentSplatMesh) {
+        currentSplatMesh.rotation.y += deltaTime / 2500;
+      }
+    });
+    
+    // 处理窗口大小变化
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+
+</html>

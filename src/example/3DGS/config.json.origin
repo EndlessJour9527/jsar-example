@@ -1,0 +1,227 @@
+[
+  {
+    "id": "3DGS-branzino-amarin",
+    "title": "3DGS - Branzino Amarin",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/branzino-amarin.spz"
+  },
+  {
+    "id": "3DGS-burger-from-amboy",
+    "title": "3DGS - Burger From Amboy",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/burger-from-amboy.spz"
+  },
+  {
+    "id": "3DGS-butterfly",
+    "title": "3DGS - Butterfly",
+    "description": "3D Gaussian Splatting - 蝴蝶模型",
+    "tags": ["3D-GS", "点云渲染", "动物"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/butterfly.spz"
+  },
+  {
+    "id": "3DGS-butterfly-ai",
+    "title": "3DGS - Butterfly AI",
+    "description": "3D Gaussian Splatting - AI生成蝴蝶",
+    "tags": ["3D-GS", "点云渲染", "AI"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/butterfly-ai.spz"
+  },
+  {
+    "id": "3DGS-butterfly-wings-closed",
+    "title": "3DGS - Butterfly Wings Closed",
+    "description": "3D Gaussian Splatting - 闭翅蝴蝶",
+    "tags": ["3D-GS", "点云渲染", "动物"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/butterfly-wings-closed.spz"
+  },
+  {
+    "id": "3DGS-cat",
+    "title": "3DGS - Cat",
+    "description": "3D Gaussian Splatting - 猫咪模型",
+    "tags": ["3D-GS", "点云渲染", "动物"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/cat.spz"
+  },
+  {
+    "id": "3DGS-clams-and-caviar-by-ikoyi",
+    "title": "3DGS - Clams and Caviar by Ikoyi",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/clams-and-caviar-by-ikoyi.spz"
+  },
+  {
+    "id": "3DGS-coral-caviar",
+    "title": "3DGS - Coral Caviar",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/coral-caviar.spz"
+  },
+  {
+    "id": "3DGS-dessert",
+    "title": "3DGS - Dessert",
+    "description": "3D Gaussian Splatting - 甜品模型",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/dessert.spz"
+  },
+  {
+    "id": "3DGS-double-double-from-InNOut",
+    "title": "3DGS - Double Double from In-N-Out",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/double-Double-from-InNOut.spz"
+  },
+  {
+    "id": "3DGS-fireplace",
+    "title": "3DGS - Fireplace",
+    "description": "3D Gaussian Splatting - 壁炉场景",
+    "tags": ["3D-GS", "点云渲染", "场景"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/fireplace.spz"
+  },
+  {
+    "id": "3DGS-forge",
+    "title": "3DGS - Forge",
+    "description": "3D Gaussian Splatting - 锻造场景",
+    "tags": ["3D-GS", "点云渲染", "场景"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/forge.spz"
+  },
+  {
+    "id": "3DGS-furry-logo-pedestal",
+    "title": "3DGS - Furry Logo Pedestal",
+    "description": "3D Gaussian Splatting - Logo展示台",
+    "tags": ["3D-GS", "点云渲染", "展示"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/furry-logo-pedestal.spz"
+  },
+  {
+    "id": "3DGS-gyro",
+    "title": "3DGS - Gyro",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/gyro.spz"
+  },
+  {
+    "id": "3DGS-iberico-sandwich-by-reserve",
+    "title": "3DGS - Iberico Sandwich by Reserve",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/iberico-sandwich-by-reserve.spz"
+  },
+  {
+    "id": "3DGS-pad-thai",
+    "title": "3DGS - Pad Thai",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/pad-thai.spz"
+  },
+  {
+    "id": "3DGS-penguin",
+    "title": "3DGS - Penguin",
+    "description": "3D Gaussian Splatting - 企鹅模型",
+    "tags": ["3D-GS", "点云渲染", "动物"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/penguin.spz"
+  },
+  {
+    "id": "3DGS-primerib-tamos",
+    "title": "3DGS - Prime Rib Tamos",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/primerib-tamos.spz"
+  },
+  {
+    "id": "3DGS-robot-head",
+    "title": "3DGS - Robot Head",
+    "description": "3D Gaussian Splatting - 机器人头部",
+    "tags": ["3D-GS", "点云渲染", "机器人"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/robot-head.spz"
+  },
+  {
+    "id": "3DGS-snow-street",
+    "title": "3DGS - Snow Street",
+    "description": "3D Gaussian Splatting - 雪景街道",
+    "tags": ["3D-GS", "点云渲染", "场景"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/snow-street.spz"
+  },
+  {
+    "id": "3DGS-steaksandwich-mels",
+    "title": "3DGS - Steak Sandwich Mels",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/steaksandwich-mels.spz"
+  },
+  {
+    "id": "3DGS-tomahawk-niku",
+    "title": "3DGS - Tomahawk Niku",
+    "description": "3D Gaussian Splatting - 美食系列",
+    "tags": ["3D-GS", "点云渲染", "美食"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/food/tomahawk-niku.spz"
+  },
+  {
+    "id": "3DGS-valley",
+    "title": "3DGS - Valley",
+    "description": "3D Gaussian Splatting - 山谷场景",
+    "tags": ["3D-GS", "点云渲染", "场景"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/valley.spz"
+  },
+  {
+    "id": "3DGS-woobles",
+    "title": "3DGS - Woobles",
+    "description": "3D Gaussian Splatting - Woobles模型",
+    "tags": ["3D-GS", "点云渲染", "玩具"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=https://sparkjs.dev/assets/splats/woobles.spz"
+  },
+  {
+    "id": "3DGS-point-cloud",
+    "title": "3DGS - Point Cloud",
+    "description": "3D Gaussian Splatting - 本地点云",
+    "tags": ["3D-GS", "点云渲染", "本地"],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/3DGS/preview.html",
+    "jsarPath": "/src/example/3DGS/htmlmodelelement.html?model=./assets/point_cloud.ply"
+  }
+]

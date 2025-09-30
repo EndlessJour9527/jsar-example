@@ -1,0 +1,415 @@
+{
+  "example": {
+    "3DGS": {
+      "0": {
+        "id": "3DGS-point-cloud",
+        "title": "3DGS - Point Cloud",
+        "description": "3D Gaussian Splatting - 点云系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "物体"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=point_cloud.ply",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/point-cloud.html"
+      },
+      "1": {
+        "id": "3DGS-shoes",
+        "title": "3DGS - Shoes",
+        "description": "3D Gaussian Splatting - 鞋子系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "物体"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=Xie-02.ply",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/shoes.html"
+      },
+      "2": {
+        "id": "3DGS-branzino-amarin",
+        "title": "3DGS - Branzino Amarin",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=branzino-amarin.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/branzino-amarin.html"
+      },
+      "3": {
+        "id": "3DGS-burger-from-amboy",
+        "title": "3DGS - Burger from Amboy",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=burger-from-amboy.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/burger-from-amboy.html"
+      },
+      "4": {
+        "id": "3DGS-butterfly",
+        "title": "3DGS - Butterfly",
+        "description": "3D Gaussian Splatting - 蝴蝶系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "动物"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=butterfly.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/butterfly.html"
+      },
+      "5": {
+        "id": "3DGS-cat",
+        "title": "3DGS - Cat",
+        "description": "3D Gaussian Splatting - 动物系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "动物"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=cat.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/cat.html"
+      },
+      "6": {
+        "id": "3DGS-clams-and-caviar-by-ikoyi",
+        "title": "3DGS - Clams and Caviar by Ikoyi",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=clams-and-caviar-by-ikoyi.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/clams-and-caviar-by-ikoyi.html"
+      },
+      "7": {
+        "id": "3DGS-coral-caviar",
+        "title": "3DGS - Coral Caviar",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=coral-caviar.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/coral-caviar.html"
+      },
+      "8": {
+        "id": "3DGS-dessert",
+        "title": "3DGS - Dessert",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=dessert.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/dessert.html"
+      },
+      "9": {
+        "id": "3DGS-double-double-from-InNOut",
+        "title": "3DGS - Double Double from In-N-Out",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=double-double-from-InNOut.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/double-double-from-InNOut.html"
+      },
+      "10": {
+        "id": "3DGS-fireplace",
+        "title": "3DGS - Fireplace",
+        "description": "3D Gaussian Splatting - 场景系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "场景"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=fireplace.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/fireplace.html"
+      },
+      "11": {
+        "id": "3DGS-forge",
+        "title": "3DGS - Forge",
+        "description": "3D Gaussian Splatting - 场景系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "场景"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=forge.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/forge.html"
+      },
+      "12": {
+        "id": "3DGS-furry-logo-pedestal",
+        "title": "3DGS - Furry Logo Pedestal",
+        "description": "3D Gaussian Splatting - 物体系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "物体"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=furry-logo-pedestal.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/furry-logo-pedestal.html"
+      },
+      "13": {
+        "id": "3DGS-gyro",
+        "title": "3DGS - Gyro",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=gyro.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/gyro.html"
+      },
+      "14": {
+        "id": "3DGS-iberico-sandwich-by-reserve",
+        "title": "3DGS - Iberico Sandwich by Reserve",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=iberico-sandwich-by-reserve.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/iberico-sandwich-by-reserve.html"
+      },
+      "15": {
+        "id": "3DGS-pad-thai",
+        "title": "3DGS - Pad Thai",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=pad-thai.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/pad-thai.html"
+      },
+      "16": {
+        "id": "3DGS-penguin",
+        "title": "3DGS - Penguin",
+        "description": "3D Gaussian Splatting - 动物系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "动物"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=penguin.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/penguin.html"
+      },
+      "17": {
+        "id": "3DGS-primerib-tamos",
+        "title": "3DGS - Prime Rib Tamos",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=primerib-tamos.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/primerib-tamos.html"
+      },
+      "18": {
+        "id": "3DGS-robot-head",
+        "title": "3DGS - Robot Head",
+        "description": "3D Gaussian Splatting - 物体系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "物体"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=robot-head.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/robot-head.html"
+      },
+      "19": {
+        "id": "3DGS-snow-street",
+        "title": "3DGS - Snow Street",
+        "description": "3D Gaussian Splatting - 场景系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "场景"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=snow-street.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/snow-street.html"
+      },
+      "20": {
+        "id": "3DGS-steaksandwich-mels",
+        "title": "3DGS - Steak Sandwich Mels",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=steaksandwich-mels.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/steaksandwich-mels.html"
+      },
+      "21": {
+        "id": "3DGS-tomahawk-niku",
+        "title": "3DGS - Tomahawk Niku",
+        "description": "3D Gaussian Splatting - 美食系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "美食"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=tomahawk-niku.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/tomahawk-niku.html"
+      },
+      "22": {
+        "id": "3DGS-valley",
+        "title": "3DGS - Valley",
+        "description": "3D Gaussian Splatting - 场景系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "场景"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=valley.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/valley.html"
+      },
+      "23": {
+        "id": "3DGS-woobles",
+        "title": "3DGS - Woobles",
+        "description": "3D Gaussian Splatting - 物体系列",
+        "tags": [
+          "3D-GS",
+          "点云渲染",
+          "物体"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/3DGS/preview.html?modelname=woobles.spz",
+        "jsarPath": "/src/example/3DGS/jsar-gs-list/woobles.html"
+      },
+      "_meta": {
+        "originalPath": "3DGS/config.json",
+        "directory": "3DGS"
+      }
+    },
+    "root": {
+      "_meta": {
+        "originalPath": "config.json",
+        "directory": "."
+      }
+    },
+    "model-viewer": {
+      "0": {
+        "id": "model-viewer-rokid-glasses",
+        "title": "Model Viewer - Rokid Glasses",
+        "description": "3D Model Viewer - Rokid Glasses",
+        "tags": [
+          "物体"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/model-viewer/modelviewer.html?referer_url=http://10.91.1.207:5566/src/example/model-viewer/models/Glasses_CMF.glb"
+      },
+      "1": {
+        "id": "model-viewer-rokid-glasses",
+        "title": "晶石矿场",
+        "description": "3D Model Viewer - Rokid Glasses",
+        "tags": [
+          "物体"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "https://gem-test.rokid.com/"
+      },
+      "_meta": {
+        "originalPath": "model-viewer/config.json",
+        "directory": "model-viewer"
+      }
+    },
+    "spatial-case": {
+      "0": {
+        "id": "spatial-audio",
+        "title": "空间音频",
+        "description": "沉浸式空间音频浏览体验，支持立体音频显示",
+        "tags": [
+          "spatial-Audio",
+          "立体显示",
+          "沉浸式",
+          "音频"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "https://rokid-xr.oss-cn-hangzhou.aliyuncs.com/dev/jsar/spatial-audio/index.html",
+        "jsarPath": null
+      },
+      "_meta": {
+        "originalPath": "spatial-case/config.json",
+        "directory": "spatial-case"
+      }
+    },
+    "spatial-case_spatial_photo": {
+      "0": {
+        "id": "spatial-photo",
+        "title": "空间照片",
+        "description": "沉浸式空间照片浏览体验，支持立体照片显示",
+        "tags": [
+          "spatial-Photo",
+          "立体显示",
+          "沉浸式",
+          "照片"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/example/spatial-case/spatial_photo/spatial-photo.html",
+        "jsarPath": null
+      },
+      "_meta": {
+        "originalPath": "spatial-case/spatial_photo/config.json",
+        "directory": "spatial-case/spatial_photo"
+      }
+    }
+  },
+  "test": {
+    "root": {
+      "0": {
+        "id": "simple-test",
+        "title": "查看器功能测试",
+        "description": "测试基础查看器功能的兼容性和性能",
+        "tags": [
+          "查看器",
+          "功能测试",
+          "兼容性"
+        ],
+        "thumbnailUrl": null,
+        "scenePath": "/src/test/simple.html",
+        "jsarPath": null
+      },
+      "_meta": {
+        "originalPath": "config.json",
+        "directory": "."
+      }
+    }
+  }
+}

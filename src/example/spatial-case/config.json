@@ -1,0 +1,16 @@
+[
+  {
+    "id": "spatial-audio",
+    "title": "空间音频",
+    "description": "沉浸式空间音频浏览体验，支持立体音频显示",
+    "tags": [
+      "spatial-Audio",
+      "立体显示",
+      "沉浸式",
+      "音频"
+    ],
+    "thumbnailUrl": null,
+    "scenePath": "https://rokid-xr.oss-cn-hangzhou.aliyuncs.com/dev/jsar/spatial-audio/index.html",
+    "jsarPath": null
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "root": {
+    "0": {
+      "id": "simple-test",
+      "title": "查看器功能测试",
+      "description": "测试基础查看器功能的兼容性和性能",
+      "tags": [
+        "查看器",
+        "功能测试",
+        "兼容性"
+      ],
+      "thumbnailUrl": null,
+      "scenePath": "/src/test/simple.html",
+      "jsarPath": null
+    },
+    "_meta": {
+      "originalPath": "config.json",
+      "directory": "."
+    }
+  }
+}

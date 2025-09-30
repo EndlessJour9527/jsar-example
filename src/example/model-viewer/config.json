@@ -1,0 +1,22 @@
+[
+  {
+    "id": "model-viewer-rokid-glasses",
+    "title": "Model Viewer - Rokid Glasses",
+    "description": "3D Model Viewer - Rokid Glasses",
+    "tags": [
+      "物体"
+    ],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/model-viewer/modelviewer.html?referer_url=http://10.91.1.207:5566/src/example/model-viewer/models/Glasses_CMF.glb"
+  },
+  {
+    "id": "model-viewer-rokid-glasses",
+    "title": "晶石矿场",
+    "description": "3D Model Viewer - Rokid Glasses",
+    "tags": [
+      "物体"
+    ],
+    "thumbnailUrl": null,
+    "scenePath": "https://gem-test.rokid.com/"
+  }
+]

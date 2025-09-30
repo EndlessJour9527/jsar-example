@@ -1,0 +1,339 @@
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Spatial Photo</title>
+  <style>
+    html,
+    body {
+      overflow: hidden;
+    }
+
+    body {
+      background: #1a1a2e;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      perspective: 1000px;
+      /* position: relative; */
+    }
+
+    .photo-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #stereo-image {
+      height: 100vh;
+      object-fit: cover;
+      border-radius: 0px;
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        0 10px 20px rgba(0, 0, 0, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgb(255, 255, 255);
+      transition: all 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    #stereo-image:hover {
+      transform: rotateX(2deg) rotateY(-1deg) scale(1.05);
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        0 15px 30px rgba(0, 0, 0, 0.3),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgb(255, 255, 255);
+    }
+
+    .btn-container {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 10px;
+      border: none;
+      box-sizing: border-box;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .nav-button {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      /* background: rgba(255, 255, 255, 0.3); */
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transform: translateZ(0px);
+    }
+
+    .prev-button img {
+      transform: rotate(180deg);
+    }
+
+    .nav-button:hover {
+      transform: translateY(-50%) scale(1.1);
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .nav-button img {
+      width: 32px;
+      height: 32px;
+      filter: brightness(0) invert(1);
+      position: relative;
+    }
+
+    .prev-button img {
+      transform: rotate(180deg);
+    }
+
+    .log-display {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 600px;
+      height: 400px;
+      background: #222;
+      margin: 20px auto;
+      border: 2px solid #555;
+      border-radius: 8px;
+      padding: 15px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .log-entry {
+      margin: 5px 0;
+      padding: 5px;
+      border-left: 3px solid #4CAF50;
+      background: rgba(76, 175, 80, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- <div class="btn-container">
+    <button class="nav-button prev-button" id="prev-btn">
+      <img src="./assets/icon/right.png" alt="Previous" />
+    </button>
+    <button class="nav-button next-button" id="next-btn">
+      <img src="./assets/icon/right.png" alt="Next" />
+    </button>
+  </div> -->
+  <div class="photo-container">
+    <img id="stereo-image" src="./assets/DSCF0157.jpg" spatial="stereo" />
+  </div>
+  <div class="log-display" id="logDisplay">
+    <div class="log-entry">页面加载完成 - 等待开始测试...</div>
+  </div>
+  <script>
+    const images = [
+      // './assets/sbs-example1.jpg',
+      './assets/DSCF0157.jpg',
+      './assets/20240218-DSCF0020.jpg',
+      './assets/DSCF0002_sbs.jpg',
+      './assets/DSCF0003_sbs.jpg',
+      './assets/sbs-example2.png',
+      './assets/sbs-example3.png',
+      // './assets/DSCF0004_sbs.jpg',
+      './assets/DSCF0117.jpg',
+      './assets/DSCF0124.jpg',
+    ];
+
+    let currentIndex = 0;
+    let imageElement = document.getElementById('stereo-image');
+    window.imageElement = imageElement; // 保持全局引用
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    // 定时翻页相关变量
+    let autoPlayTimer = null;
+    const autoPlayInterval = 1000; // 3秒自动翻页
+    let isAutoPlaying = true;
+
+    // 切换图片函数 - 修改为创建新元素测试JSAR Runtime刷新问题
+    function switchImage(newIndex) {
+      currentIndex = newIndex;
+
+      // 创建新的img元素
+      const newImageElement = document.createElement('img');
+      newImageElement.id = 'stereo-image';
+      newImageElement.src = images[currentIndex];
+      newImageElement.setAttribute('spatial', 'stereo');
+
+      // 获取父容器
+      const photoContainer = document.querySelector('.photo-container');
+
+      // 移除旧的img元素
+      const oldImageElement = document.getElementById('stereo-image');
+      if (oldImageElement) {
+        photoContainer.removeChild(oldImageElement);
+      }
+
+      // 添加新的img元素
+      photoContainer.appendChild(newImageElement);
+
+      // 更新全局引用
+      window.imageElement = newImageElement;
+
+      console.log(`切换到图片 ${currentIndex + 1}: ${images[currentIndex]}`);
+    }
+
+    // 上一张图片
+    function prevImage() {
+      console.log('prevImage');
+      const newIndex = (currentIndex - 1 + images.length) % images.length;
+      switchImage(newIndex);
+    }
+
+    // 下一张图片
+    function nextImage() {
+      console.log('nextImage');
+      const newIndex = (currentIndex + 1) % images.length;
+      switchImage(newIndex);
+    }
+
+    // 开始自动播放
+    function startAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+      }
+      autoPlayTimer = setInterval(() => {
+        if (isAutoPlaying) {
+          nextImage();
+        }
+      }, autoPlayInterval);
+    }
+
+    // 停止自动播放
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    // 重置自动播放（用户交互后重新开始计时）
+    function resetAutoPlay() {
+      if (isAutoPlaying) {
+        stopAutoPlay();
+        startAutoPlay();
+      }
+    }
+
+    // 按钮点击事件（只有在按钮存在时才添加）
+    if (prevBtn) {
+      prevBtn.onmousedown = function () {
+        prevImage();
+        resetAutoPlay();
+      };
+    }
+    if (nextBtn) {
+      nextBtn.onmousedown = function () {
+        nextImage();
+        resetAutoPlay();
+      };
+    }
+
+    // 鼠标悬停时暂停自动播放
+    imageElement.addEventListener('mouseenter', function () {
+      isAutoPlaying = false;
+    });
+
+    // 鼠标离开时恢复自动播放
+    imageElement.addEventListener('mouseleave', function () {
+      isAutoPlaying = true;
+      resetAutoPlay();
+    });
+
+    // 启动自动播放
+    startAutoPlay();
+
+    // 点击事件，根据位置切换图片
+    // imageElement.onmousedown = function (e) {
+    //   console.log('mousedown');
+    //   const rect = imageElement.getBoundingClientRect();
+    //   const x = e.clientX - rect.left;
+    //   const imageWidth = rect.width;
+
+    //   if (x < imageWidth / 2) {
+    //     // 点击左半部分，切换到上一张图片
+    //     prevImage();
+    //   } else {
+    //     // 点击右半部分，切换到下一张图片
+    //     nextImage();
+    //   }
+    // };
+
+    let logCount = 1;
+    let autoTimer = null;
+    let autoLogCount = 0;
+    const logDisplay = document.getElementById('logDisplay');
+    const logentry = document.getElementById('logentry');
+    // 添加日志条目
+    function addLogEntry(message, type = 'info') {
+      const logEntry = document.createElement('div');
+      logEntry.className = `log-entry ${type}`;
+      const timestamp = new Date().toLocaleTimeString();
+      logEntry.innerHTML = `[${timestamp}] ${message}`;
+    
+      logDisplay.appendChild(logEntry);
+      logDisplay.scrollTop = logDisplay.scrollHeight;
+
+      logCount++;
+
+      console.log(`[${timestamp}] ${message}`);
+    }
+    // 开始自动日志 - 这是有问题的函数
+    function startAutoLog() {
+      addLogEntry('开始启动自动日志功能...', 'info');
+
+      // 清除现有定时器
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        addLogEntry('清除了现有的定时器', 'warning');
+      }
+
+      // 设置新的定时器 - 这里在JSAR Runtime中可能有问题
+      try {
+        autoTimer = setInterval(() => {
+          autoLogCount++;
+          addLogEntry(`setInterval回调第${autoLogCount}次执行 - 定时器正常工作！`, 'info');
+          // autoLogCountSpan.textContent = autoLogCount;
+        }, autoPlayInterval); // 3秒间隔
+
+        // 更新状态显示
+        // autoStatusSpan.textContent = '运行中';
+        // timerIdSpan.textContent = autoTimer || '创建失败';
+
+        addLogEntry(`定时器创建成功，ID: ${autoTimer}`, 'info');
+        addLogEntry('如果此后没有新的自动日志，说明setInterval在JSAR Runtime中有问题', 'warning');
+      } catch (error) {
+        addLogEntry(`创建定时器时发生错误: ${error.message}`, 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      addLogEntry('页面加载完成，开始自动日志测试...', 'info');
+      startAutoLog();
+      startAutoPlay();
+    });
+  </script>
+</body>
+
+</html>

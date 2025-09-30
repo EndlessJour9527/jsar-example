@@ -1,0 +1,36 @@
+{
+  "example": [
+    {
+      "path": "3DGS/config.json",
+      "fullPath": "/Users/next/develop/git-proj/jsar-zone/example/jsar-example/src/example/3DGS/config.json",
+      "directory": "3DGS"
+    },
+    {
+      "path": "config.json",
+      "fullPath": "/Users/next/develop/git-proj/jsar-zone/example/jsar-example/src/example/config.json",
+      "directory": "."
+    },
+    {
+      "path": "model-viewer/config.json",
+      "fullPath": "/Users/next/develop/git-proj/jsar-zone/example/jsar-example/src/example/model-viewer/config.json",
+      "directory": "model-viewer"
+    },
+    {
+      "path": "spatial-case/config.json",
+      "fullPath": "/Users/next/develop/git-proj/jsar-zone/example/jsar-example/src/example/spatial-case/config.json",
+      "directory": "spatial-case"
+    },
+    {
+      "path": "spatial-case/spatial_photo/config.json",
+      "fullPath": "/Users/next/develop/git-proj/jsar-zone/example/jsar-example/src/example/spatial-case/spatial_photo/config.json",
+      "directory": "spatial-case/spatial_photo"
+    }
+  ],
+  "test": [
+    {
+      "path": "config.json",
+      "fullPath": "/Users/next/develop/git-proj/jsar-zone/example/jsar-example/src/test/config.json",
+      "directory": "."
+    }
+  ]
+}

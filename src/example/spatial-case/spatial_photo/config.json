@@ -1,0 +1,16 @@
+[
+  {
+    "id": "spatial-photo",
+    "title": "空间照片",
+    "description": "沉浸式空间照片浏览体验，支持立体照片显示",
+    "tags": [
+      "spatial-Photo",
+      "立体显示",
+      "沉浸式",
+      "照片"
+    ],
+    "thumbnailUrl": null,
+    "scenePath": "/src/example/spatial-case/spatial_photo/spatial-photo.html",
+    "jsarPath": null
+  }
+]

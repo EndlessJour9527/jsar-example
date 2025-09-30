@@ -1,0 +1,106 @@
+{
+  "branzino-amarin.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/branzino-amarin.spz",
+    "directory": "splats/food"
+  },
+  "burger-from-amboy.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/burger-from-amboy.spz",
+    "directory": "splats/food"
+  },
+  "butterfly.spz": {
+    "url": "https://sparkjs.dev/assets/splats/butterfly.spz",
+    "directory": "splats"
+  },
+  "butterfly-ai.spz": {
+    "url": "https://sparkjs.dev/assets/splats/butterfly-ai.spz",
+    "directory": "splats"
+  },
+  "butterfly-wings-closed.spz": {
+    "url": "https://sparkjs.dev/assets/splats/butterfly-wings-closed.spz",
+    "directory": "splats"
+  },
+  "cat.spz": {
+    "url": "https://sparkjs.dev/assets/splats/cat.spz",
+    "directory": "splats"
+  },
+  "clams-and-caviar-by-ikoyi.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/clams-and-caviar-by-ikoyi.spz",
+    "directory": "splats/food"
+  },
+  "coral-caviar.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/coral-caviar.spz",
+    "directory": "splats/food"
+  },
+  "dessert.spz": {
+    "url": "https://sparkjs.dev/assets/splats/dessert.spz",
+    "directory": "splats"
+  },
+  "double-double-from-InNOut.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/double-Double-from-InNOut.spz",
+    "directory": "splats/food"
+  },
+  "fireplace.spz": {
+    "url": "https://sparkjs.dev/assets/splats/fireplace.spz",
+    "directory": "splats"
+  },
+  "forge.spz": {
+    "url": "https://sparkjs.dev/assets/splats/forge.spz",
+    "directory": "splats"
+  },
+  "furry-logo-pedestal.spz": {
+    "url": "https://sparkjs.dev/assets/splats/furry-logo-pedestal.spz",
+    "directory": "splats"
+  },
+  "gyro.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/gyro.spz",
+    "directory": "splats/food"
+  },
+  "iberico-sandwich-by-reserve.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/iberico-sandwich-by-reserve.spz",
+    "directory": "splats/food"
+  },
+  "pad-thai.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/pad-thai.spz",
+    "directory": "splats/food"
+  },
+  "penguin.spz": {
+    "url": "https://sparkjs.dev/assets/splats/penguin.spz",
+    "directory": "splats"
+  },
+  "primerib-tamos.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/primerib-tamos.spz",
+    "directory": "splats/food"
+  },
+  "robot-head.spz": {
+    "url": "https://sparkjs.dev/assets/splats/robot-head.spz",
+    "directory": "splats"
+  },
+  "snow-street.spz": {
+    "url": "https://sparkjs.dev/assets/splats/snow-street.spz",
+    "directory": "splats"
+  },
+  "steaksandwich-mels.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/steaksandwich-mels.spz",
+    "directory": "splats/food"
+  },
+  "tomahawk-niku.spz": {
+    "url": "https://sparkjs.dev/assets/splats/food/tomahawk-niku.spz",
+    "directory": "splats/food"
+  },
+  "valley.spz": {
+    "url": "https://sparkjs.dev/assets/splats/valley.spz",
+    "directory": "splats"
+  },
+  "woobles.spz": {
+    "url": "https://sparkjs.dev/assets/splats/woobles.spz",
+    "directory": "splats"
+  },
+  "point_cloud.ply": {
+    "url": "./assets/point_cloud.ply",
+    "directory": "splats"
+  },
+  "Xie-02.ply": {
+    "url": "./assets/Xie-02.ply",
+    "directory": "splats"
+  }
+}
